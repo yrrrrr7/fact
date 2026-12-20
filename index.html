@@ -1857,7 +1857,7 @@ function invoiceHTML(inv,st,o={}){
   ${st.phrase?`<div class="p-phrase">${esc(st.phrase)}</div>`:''}
   <div class="p-foot"><div>${esc(P.pay)}</div><div class="id">${esc(P.ident)}</div><div class="lg">${esc(legalText(st))}</div></div>`;
 }
-function legalText(st){return `Retard de paiement : pénalités au ${st.penalites||'taux de refinancement de la BCE majoré de 10 points'}, exigibles dès le lendemain de l’échéance, et indemnité forfaitaire de 40\u00a0€ pour frais de recouvrement (art. L441-10 du Code de commerce). Pas d’escompte pour paiement anticipé.`;}
+function legalText(st){const p=String(st.penalites||'').trim();const taux=!p||/BCE major/i.test(p)?'taux BCE + 10 points':p;return `Retard de paiement : pénalités au ${taux} et indemnité de 40\u00a0€ (art. L441-10 C. com.). Pas d’escompte.`;}
 function updatePreview(){const p=document.getElementById('paper');if(p&&S.editing)p.innerHTML=invoiceHTML(S.editing,S.settings);}
 
 /* ============ PDF (jsPDF, vectoriel) ============ */
