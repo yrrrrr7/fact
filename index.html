@@ -1830,7 +1830,7 @@ function invoiceParts(inv,st){
   const contact=[st.tel&&('TEL : '+st.tel),st.email].filter(Boolean);
   const addr=[st.adresse,[st.cp,st.ville].filter(Boolean).join(' ')].filter(Boolean).join(' ').toUpperCase();
   const ident=[addr,st.siret&&('SIRET '+st.siret)].filter(Boolean).join(' – ');
-  const pay=`Échéance : ${frDate(inv.echeance)}. Règlement par chèque ou virement.`+(st.iban?`  IBAN ${st.iban}${st.bic?'  BIC '+st.bic:''}`:'')+(st.tvaIntra?`  N° TVA ${st.tvaIntra}`:'');
+  const pay=`Échéance : ${frDate(inv.echeance)}. Règlement par virement.`+(st.iban?`  IBAN ${st.iban}${st.bic?'  BIC '+st.bic:''}`:'')+(st.tvaIntra?`  N° TVA ${st.tvaIntra}`:'');
   const mois=inv.periode||invAutoPeriode(inv);
   return {lines,lieu,contact,ident,pay,mois,inline:inv.periodeType==='glissante',multi:(inv.lignes||[]).length>1};
 }
