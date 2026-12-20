@@ -1855,9 +1855,9 @@ function invoiceHTML(inv,st,o={}){
   </div>
   ${inv.notes?`<div class="p-notes">${esc(inv.notes)}</div>`:''}
   ${st.phrase?`<div class="p-phrase">${esc(st.phrase)}</div>`:''}
-  <div class="p-foot"><div>${esc(P.pay)}</div><div class="id">${esc(P.ident)}</div><div class="lg">${esc(legalText(st))}</div></div>`;
+  <div class="p-foot"><div>${esc(P.pay)}</div><div class="id">${esc(P.ident)}</div>${legalText(st)?`<div class="lg">${esc(legalText(st))}</div>`:''}</div>`;
 }
-function legalText(st){const p=String(st.penalites||'').trim();const taux=!p||/BCE major/i.test(p)?'taux BCE + 10 points':p;return `Retard de paiement : pénalités au ${taux} et indemnité de 40\u00a0€ (art. L441-10 C. com.). Pas d’escompte.`;}
+function legalText(st){return '';}
 function updatePreview(){const p=document.getElementById('paper');if(p&&S.editing)p.innerHTML=invoiceHTML(S.editing,S.settings);}
 
 /* ============ PDF (jsPDF, vectoriel) ============ */
@@ -1909,7 +1909,7 @@ function drawInvoice(doc,inv,st){
   if(inv.notes){font(10);col(C.grey);y+=5;wrapC(inv.notes,150).forEach(s=>{y+=lh(10);center(s,y);});}
   if(st.phrase){font(12.5,'italic');col(C.navy);y+=15;center(st.phrase,y);}
   // footer
-  font(6.8,'normal','helvetica');const Lg=wrapC(legalText(st),W-2*M);
+  font(6.8,'normal','helvetica');const Lg=legalText(st)?wrapC(legalText(st),W-2*M):[];
   let fy=H-9-(Lg.length)*lh(6.8)-2*lh(7.5);
   doc.setDrawColor(...C.line);doc.setLineWidth(0.3);doc.line(M,fy,W-M,fy);
   fy+=lh(7.5)+0.6;font(7.5,'normal','helvetica');col(C.grey);center(P.pay,fy);
